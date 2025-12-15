@@ -36,26 +36,39 @@ export function CatalogContent() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-serif font-bold mb-8">Watch Collection</h1>
+      <div className="mb-8">
+        <h1 className="text-4xl md:text-5xl font-serif font-bold mb-2">Watch Collection</h1>
+        <p className="text-lg text-muted-foreground">
+          Browse our curated selection of luxury timepieces from the world's finest brands
+        </p>
+      </div>
 
       <div className="mb-8 space-y-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Search
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground"
+            aria-hidden="true"
+          />
           <Input
             placeholder="Search by brand or model..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
+            aria-label="Search watches"
           />
         </div>
 
         <div className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
-            <label className="block text-sm font-medium mb-2">Brand</label>
+            <label htmlFor="brand-filter" className="block text-sm font-medium mb-2">
+              Brand
+            </label>
             <select
+              id="brand-filter"
               value={selectedBrand}
               onChange={(e) => setSelectedBrand(e.target.value)}
               className="w-full px-3 py-2 border border-input bg-background rounded-md"
+              aria-label="Filter by brand"
             >
               {brands.map((brand) => (
                 <option key={brand} value={brand}>
@@ -66,11 +79,15 @@ export function CatalogContent() {
           </div>
 
           <div className="flex-1 min-w-[200px]">
-            <label className="block text-sm font-medium mb-2">Price Range</label>
+            <label htmlFor="price-filter" className="block text-sm font-medium mb-2">
+              Price Range
+            </label>
             <select
+              id="price-filter"
               value={priceRange}
               onChange={(e) => setPriceRange(e.target.value)}
               className="w-full px-3 py-2 border border-input bg-background rounded-md"
+              aria-label="Filter by price range"
             >
               <option value="all">All Prices</option>
               <option value="under5k">Under $5,000</option>
@@ -82,7 +99,7 @@ export function CatalogContent() {
         </div>
       </div>
 
-      <div className="mb-4 text-muted-foreground">
+      <div className="mb-4 text-muted-foreground" role="status" aria-live="polite">
         Showing {filteredWatches.length} of {watchData.length} watches
       </div>
 
@@ -92,8 +109,9 @@ export function CatalogContent() {
             <div className="aspect-square overflow-hidden bg-muted/30">
               <img
                 src={watch.image || "/placeholder.svg"}
-                alt={`${watch.brand} ${watch.model}`}
+                alt={`${watch.brand} ${watch.model} luxury watch - $${watch.price.toLocaleString()}`}
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
               />
             </div>
             <div className="p-4">
@@ -109,7 +127,7 @@ export function CatalogContent() {
       </div>
 
       {filteredWatches.length === 0 && (
-        <div className="text-center py-16">
+        <div className="text-center py-16" role="status">
           <p className="text-muted-foreground text-lg">No watches found matching your criteria</p>
         </div>
       )}

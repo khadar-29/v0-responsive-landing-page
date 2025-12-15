@@ -33,32 +33,44 @@ export function ContactSection() {
             <Card className="p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Name</label>
+                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    Name
+                  </label>
                   <Input
+                    id="name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Your name"
                     required
+                    aria-required="true"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Email</label>
+                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    Email
+                  </label>
                   <Input
+                    id="email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
                     required
+                    aria-required="true"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Message</label>
+                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                    Message
+                  </label>
                   <Textarea
+                    id="message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Tell us about your watch preferences..."
                     rows={5}
                     required
+                    aria-required="true"
                   />
                 </div>
                 <Button type="submit" className="w-full">
@@ -70,32 +82,36 @@ export function ContactSection() {
 
           <div className="space-y-6">
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-accent/10 rounded-lg">
+              <div className="p-3 bg-accent/10 rounded-lg" aria-hidden="true">
                 <Mail className="h-6 w-6 text-accent" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1">Email Us</h3>
-                <p className="text-muted-foreground">support@chronos.luxury</p>
+                <a href="mailto:support@chronos.luxury" className="text-muted-foreground hover:text-accent">
+                  support@chronos.luxury
+                </a>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-accent/10 rounded-lg">
+              <div className="p-3 bg-accent/10 rounded-lg" aria-hidden="true">
                 <Phone className="h-6 w-6 text-accent" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1">Call Us</h3>
-                <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                <a href="tel:+15551234567" className="text-muted-foreground hover:text-accent">
+                  +1 (555) 123-4567
+                </a>
               </div>
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="p-3 bg-accent/10 rounded-lg">
+              <div className="p-3 bg-accent/10 rounded-lg" aria-hidden="true">
                 <MapPin className="h-6 w-6 text-accent" />
               </div>
               <div>
                 <h3 className="font-semibold mb-1">Visit Us</h3>
-                <p className="text-muted-foreground">123 Fifth Avenue, New York, NY 10001</p>
+                <address className="text-muted-foreground not-italic">123 Fifth Avenue, New York, NY 10001</address>
               </div>
             </div>
 

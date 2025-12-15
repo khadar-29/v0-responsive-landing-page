@@ -7,13 +7,15 @@ import { WatchFooter } from "@/components/watch-footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <WatchHeader />
-      <WatchHero />
-      <WatchFeatures />
-      <ProductHighlights />
-      <ContactSection />
+      <main className="min-h-screen">
+        <WatchHero />
+        <WatchFeatures />
+        <ProductHighlights />
+        <ContactSection />
+      </main>
       <WatchFooter />
-    </main>
+    </>
   )
 }

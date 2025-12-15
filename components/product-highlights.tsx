@@ -7,19 +7,22 @@ const highlights = [
     brand: "Rolex",
     model: "Submariner",
     price: "$12,500",
-    image: "/rolex-submariner-luxury-watch.jpg",
+    image: "/luxury-rolex-submariner-watch.jpg",
+    description: "Iconic dive watch with legendary precision",
   },
   {
     brand: "Patek Philippe",
     model: "Nautilus",
     price: "$35,000",
-    image: "/patek-philippe-nautilus-watch.jpg",
+    image: "/patek-philippe-nautilus-luxury-watch.jpg",
+    description: "Prestigious sports watch with elegant design",
   },
   {
     brand: "Omega",
     model: "Speedmaster",
     price: "$8,500",
     image: "/omega-speedmaster-moonwatch.jpg",
+    description: "The legendary Moonwatch chronograph",
   },
 ]
 
@@ -40,13 +43,15 @@ export function ProductHighlights() {
               <div className="aspect-square overflow-hidden bg-muted/30">
                 <img
                   src={watch.image || "/placeholder.svg"}
-                  alt={`${watch.brand} ${watch.model}`}
+                  alt={`${watch.brand} ${watch.model} - ${watch.description}`}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
                 />
               </div>
               <div className="p-6">
                 <div className="text-sm text-accent font-medium mb-1">{watch.brand}</div>
                 <h3 className="text-2xl font-serif font-bold mb-2">{watch.model}</h3>
+                <p className="text-sm text-muted-foreground mb-3">{watch.description}</p>
                 <div className="text-xl font-semibold mb-4">{watch.price}</div>
                 <Button asChild variant="outline" className="w-full bg-transparent">
                   <Link href="/signin">View Details</Link>

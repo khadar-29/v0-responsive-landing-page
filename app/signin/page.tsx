@@ -1,6 +1,18 @@
 import { SignInForm } from "@/components/signin-form"
 import { WatchHeader } from "@/components/watch-header"
 import Link from "next/link"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Sign In - Chronos Luxury Timepieces",
+  description:
+    "Sign in to your Chronos account to explore our exclusive collection of luxury watches from the world's finest brands.",
+  openGraph: {
+    title: "Sign In - Chronos Luxury Timepieces",
+    description: "Access your Chronos account",
+    type: "website",
+  },
+}
 
 export default function SignInPage() {
   return (
